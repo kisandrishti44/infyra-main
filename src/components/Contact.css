@@ -1,0 +1,200 @@
+/* ========================================================= */
+/*      CONTACT PAGE - FINAL RESPONSIVE CSS (Mobile-First)   */
+/* ========================================================= */
+
+/* -- Step 1: Main Section - Mobile ke liye taiyar kiya gaya hai -- */
+#contact {
+  position: relative;
+  /* FIX 1: Navbar ke liye space */
+  padding: 100px 0 4rem; 
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  
+  /* FIX 2: Right side ki white space ka permanent ilaaj */
+  overflow-x: hidden; 
+  
+  /* Background */
+  background: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%),
+    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');
+  
+  background-size: cover, 600px 600px, cover;
+  background-position: center, 20% 80%, center;
+  /* Mobile par 'fixed' scroll ajeeb lagta hai, isliye 'scroll' rakha hai */
+  background-attachment: scroll;
+}
+
+/* Background particles ko mobile par thoda kam kar diya hai */
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(1px 1px at 20% 30%, rgba(96, 165, 250, 0.5), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(139, 92, 246, 0.3), transparent);
+  background-size: 400px 400px, 300px 300px;
+  animation: particleFloat 20s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 3;
+}
+/* Glass container */
+.container::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem; left: -1.5rem; right: -1.5rem; bottom: -1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
+
+/* -- Typography (Responsive) -- */
+#contact h2 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.statement {
+  font-size: clamp(1.1rem, 4vw, 1.25rem);
+  color: #e2e8f0;
+  text-align: center;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+/* -- Content grid (MOBILE PAR 1 COLUMN) -- */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile ke liye 1 column */
+  gap: 3rem;
+  align-items: start;
+}
+.about-text {
+  position: relative;
+}
+.about-text p {
+  font-size: clamp(1rem, 4vw, 1.1rem);
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+/* -- Contact Card (beliefs) -- */
+.beliefs {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.beliefs h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+}
+.belief-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+.belief-item::before {
+  content: '●';
+  margin-right: 1rem;
+  color: #60a5fa;
+  font-size: 1.2rem;
+}
+.belief-item a {
+  color: #8cbef8;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.belief-item a:hover {
+  color: #ffffff;
+}
+/* Shimmer, pulse, glow animations mobile par band kar diye hain, performance ke liye */
+.beliefs::before, .about-text::before, .belief-item::before {
+  animation: none;
+}
+
+/* ======================================================= */
+/* -- DESKTOP VIEW (> 900px) - Aapka Original Design     -- */
+/* ======================================================= */
+@media (min-width: 900px) {
+  #contact {
+    /* Desktop par aapka original padding aur background */
+    padding: 15rem 0;
+    background-attachment: fixed;
+    background-size: cover, 600px 600px, 800px 800px, cover;
+  }
+  #contact::before {
+    animation: particleFloat 20s ease-in-out infinite; /* Animation wapas on */
+  }
+  .about-text::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, #60a5fa, #c084fc, #34d399);
+    border-radius: 2px;
+    animation: pulse 2s ease-in-out infinite; /* Animation wapas on */
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.7; transform: scaleY(0.95); }
+  }
+  .about-content {
+    /* Desktop par 2 column layout */
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .beliefs {
+    padding: 3rem;
+  }
+  .beliefs::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.8), transparent);
+    animation: shimmer 2s ease-in-out infinite; /* Animation wapas on */
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); } 100% { transform: translateX(100%); }
+  }
+  .belief-item::before {
+    animation: glow 2s ease-in-out infinite alternate; /* Animation wapas on */
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #60a5fa; }
+    to { text-shadow: 0 0 20px #60a5fa; }
+  }
+}

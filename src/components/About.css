@@ -1,0 +1,175 @@
+/* ==================================================== */
+/*      ABOUT US PAGE - FINAL RESPONSIVE CSS FIX        */
+/* ==================================================== */
+
+/* -- Base section styling -- */
+.about-section {
+  /* FIX 1: Navbar ke liye space banane ka sabse aasan tareeka */
+  /* 15rem bahut zyada tha, ise 100px kiya hai */
+  padding: 100px 0 5rem; 
+background: linear-gradient(45deg, rgba(0, 0, 0, 0.6), rgba(80, 82, 82, 0.4)), url('/aboutbg.png') no-repeat center center/cover;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  /* FIX 2: Right side ki white space hatane ke liye */
+  overflow-x: hidden;
+}
+
+.section {
+  width: 100%;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px; /* Thodi kam padding taaki mobile par accha lage */
+  width: 100%;
+}
+
+/* -- Typography (Ab zyaada responsive) -- */
+.about-section h2 {
+  /* FIX 3: clamp() se font har screen par perfect dikhega */
+  font-size: clamp(2.2rem, 6vw, 3.2rem); 
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.statement {
+  font-size: clamp(1.1rem, 4vw, 1.3rem);
+  color: #dbeaff; /* Thoda aur readable color */
+  text-align: center;
+  margin-bottom: 4rem;
+  line-height: 1.7;
+  font-weight: 500;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* -- Content grid (Mobile par 1 column) -- */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile par by default 1 column */
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.about-text p {
+  font-size: clamp(1.1rem, 4vw, 1.2rem);
+  font-weight: 500; /* 900 bahut zyada tha, 500 behtar hai */
+  line-height: 1.8;
+  color: #e5e7eb; /* Soft white */
+  margin-bottom: 1.5em;
+}
+
+/* -- Beliefs section -- */
+.beliefs {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.beliefs h3 {
+  color: #cfe4ff;
+  margin-bottom: 1.7rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.belief-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: transform 0.3s ease, color 0.3s ease;
+  cursor: default;
+}
+
+.belief-item:hover {
+  transform: translateX(10px);
+  color: #60a5fa;
+}
+
+.belief-item::before {
+  content: '→';
+  margin-right: 1rem;
+  color: #3b82f6;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* -- CTA Buttons -- */
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap; /* Yeh zaroori hai */
+  margin-top: 3rem;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  min-width: 180px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+}
+.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+.btn-secondary:hover {
+  background: #60a5fa;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ==================================================== */
+/* -- DESKTOP VIEW (> 800px) - Yahan 2 column layout hoga -- */
+/* ==================================================== */
+@media (min-width: 800px) {
+  .about-content {
+    /* Desktop par layout wapas 2 column ka kar diya */
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Chote mobile par buttons ko stack karne ke liye */
+@media (max-width: 480px) {
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}

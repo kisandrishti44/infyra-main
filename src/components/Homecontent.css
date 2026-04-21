@@ -1,0 +1,168 @@
+/* =========================================
+   BASE & MOBILE STYLES (UPTO 800px)
+   ========================================= */
+
+.features-section {
+  padding: 4rem 20px; /* Mobile par kam horizontal padding */
+  min-height: 100vh;
+}
+
+.features-grid {
+  display: flex;
+  flex-direction: column; /* Mobile par cards ek ke neeche ek aayenge */
+  gap: 2.5rem; /* Cards ke beech me thoda kam gap */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column; /* Mobile par image aur content bhi upar-neeche */
+  gap: 1.5rem;
+  background: rgba(10, 10, 10, 0.4); /* Thoda dark background for contrast */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem; /* Mobile par kam padding */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden; /* Hover effect ke liye important */
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Image ko responsive banane ka tareeka */
+.feature-image {
+  width: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  /* aspect-ratio: 16 / 10; /* Image ka ratio maintain rakhega */
+  object-fit: cover; /* Image ko bina stretch kiye fit karega */
+  display: block; /* Extra space hatane ke liye */
+}
+
+.feature-content {
+  text-align: center; /* Mobile par text center me accha lagega */
+}
+
+/* H1 Titles ki styling */
+.feature-content h1 {
+  font-size: clamp(1.8rem, 6vw, 2.2rem); /* Responsive font size */
+  font-weight: 900;
+  margin-bottom: 1rem;
+  padding-bottom: 5px;
+}
+
+/* Alag-alag H1 ke liye gradients */
+h1.h1-green {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h1.h1-blue {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h1.h1-gradient {
+  background: linear-gradient(135deg, rgb(61, 133, 239), rgb(0, 84, 186));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.feature-content p {
+  font-size: clamp(1rem, 4vw, 1.1rem);
+  color: #e5e7eb; /* Off-white for readability */
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* Stats aur Buttons ka container */
+.feature-stats {
+  display: flex;
+  gap: 1rem;
+  justify-content: center; /* Mobile par buttons ko center me rakho */
+  flex-wrap: wrap; /* Agar buttons zyada ho toh agli line me aa jaye */
+}
+
+.feature-stats span,
+.feature-stats button,
+.feature-stats a button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 50px; /* Pill shape buttons */
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.feature-stats a {
+  text-decoration: none;
+}
+
+.feature-stats span:hover,
+.feature-stats button:hover,
+.feature-stats a button:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-stats .know-more-btn {
+  background: #2563eb;
+}
+
+/* ======================================================
+   TABLET & DESKTOP STYLES (800px se UPAR ki screens)
+   ====================================================== */
+
+@media (min-width: 800px) {
+  .features-section {
+    padding: 6rem 40px; /* Badi screens par zyada padding */
+  }
+
+  .features-grid {
+    gap: 4rem; /* Bada gap */
+  }
+
+  /* Card layout ko grid me badal do */
+  .feature-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 column layout */
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem;
+  }
+
+  .feature-content {
+    text-align: left; /* Text ko left align kar do */
+  }
+  
+  .feature-stats {
+    justify-content: flex-start; /* Buttons ko left align kar do */
+  }
+
+  /* Right image waale card ke liye image aur content ki position badal do */
+  .feature-card.right-image .feature-content {
+    order: 1;
+  }
+  .feature-card.right-image .feature-image {
+    order: 2;
+  }
+}
